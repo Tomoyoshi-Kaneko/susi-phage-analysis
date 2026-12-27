@@ -5002,10 +5002,10 @@ process_phage_data_v20 <- function(file_path,
 ```{r}
 # ---------------------------------------------------------------------------
 # Helper: build a file path from a phage name
-#   build_file_path("T1") -> "data/T1_rawdata.xlsx"
+#   build_file_path("T1", "MG1655") -> "data/MG1655/T1_rawdata.xlsx"
 # Adjust base_dir / suffix to match your own folder and naming convention.
 # ---------------------------------------------------------------------------
-build_file_path <- function(phage_name, strain,
+build_file_path <- function(phage_name, strain = "MG1655",
                             base_dir = "data",
                             suffix = "_rawdata.xlsx") {
   file.path(base_dir, strain, paste0(phage_name, suffix))
@@ -5020,7 +5020,8 @@ figures) for one phage, using the sample data included in `data/`.
 
 ```{r}
 phage_name <- "T1"
-file_path  <- build_file_path(phage_name)   # "data/T1_rawdata.xlsx"
+strain     <- "MG1655"
+file_path  <- build_file_path(phage_name, strain)
 
 # Loop over the three calculation methods used in the paper.
 # Plots and OD curves are only generated once each, to avoid duplicate output.
@@ -5050,13 +5051,14 @@ Useful for generating summary numbers across many files without opening a
 plot window for each one.
 
 ```{r}
-phages     <- c("T1")   # add one entry per rawdata file in data/
+strain <- "MG1655"
+phages  <- c("T1")   # add one entry per rawdata file in data/
 output_dir <- "output"
 dir.create(output_dir, showWarnings = FALSE)
 
 for (phage in phages) {
   cat(sprintf("\n========== %s ==========\n", phage))
-  file_path <- build_file_path(phage)
+  file_path <- build_file_path(phage, strain)
 
   if (!file.exists(file_path)) {
     cat("File not found - skipping\n")
@@ -5550,7 +5552,8 @@ diagnose_all_mois_enhanced <- function(file_path,
 
 ```{r}
 phage_name <- "T1"
-file_path  <- build_file_path(phage_name)
+strain <- "MG1655"
+file_path  <- build_file_path(phage_name, strain)
 
 diagnosis <- diagnose_all_mois_enhanced(
   file_path                = file_path,
